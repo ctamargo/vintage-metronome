@@ -491,7 +491,7 @@ function bindUi(): void {
 function registerWorker(): void {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("./sw.js");
+    void navigator.serviceWorker.register("./sw.js", { scope: "./" });
   });
 }
 

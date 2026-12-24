@@ -1,4 +1,4 @@
-const CACHE = "heirloom-metronome-v3";
+const CACHE = "heirloom-metronome-v4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -9,17 +9,30 @@ const PRECACHE = [
   "./icons/apple-touch-icon.png",
 ];
 
+function scopeUrl(path) {
+  return new URL(path, self.registration.scope).href;
+}
+
+function inScope(url) {
+  const scope = new URL(self.registration.scope);
+  return url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(PRECACHE.map((path) => scopeUrl(path))))
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
-    ).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -27,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (!inScope(url)) return;
   const isHTML = request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
   if (isHTML) {
     event.respondWith(
@@ -39,7 +52,9 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html"))),
+        .catch(() =>
+          caches.match(request).then((hit) => hit || caches.match(scopeUrl("./index.html")) || caches.match(scopeUrl("./"))),
+        ),
     );
     return;
   }

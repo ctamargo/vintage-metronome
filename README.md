@@ -27,3 +27,7 @@ npm run preview
 ```
 
 Add to the iPhone Home Screen or open in Silk on Fire 7 for a full-screen studio metronome.
+
+## GitHub Pages
+
+The production build uses relative asset paths, so it can be served from `https://ctamargo.github.io/vintage-metronome/`. Publish the `dist/` folder, including `.nojekyll`, to the `gh-pages` branch.
