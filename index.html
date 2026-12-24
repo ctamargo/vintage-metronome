@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#2a160c" />
+    <meta name="description" content="Heirloom mechanical-style pyramid metronome and vintage drum grooves for practice on iPhone, Fire tablet, and desktop." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Heirloom" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Heirloom Metronome</title>
+    <script type="module" crossorigin src="./assets/index-BtqgljhW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CCCgdL2K.css">
+  </head>
+  <body>
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div class="studio">
+      <header class="brand">
+        <div class="brand-mark">M.M.</div>
+        <div class="brand-copy">
+          <h1>Heirloom</h1>
+          <p id="brandSub">Maelzel System · Mechanical Tempo</p>
+        </div>
+        <div class="brand-tempo" id="headerTempo">Allegro</div>
+      </header>
+
+      <main class="stage">
+        <section class="instrument" aria-label="Pyramid metronome">
+          <div class="metronome" id="metronome">
+            <div class="crown"></div>
+            <div class="case">
+              <div class="case-bevel"></div>
+              <div class="scale-plate" id="scalePlate">
+                <div class="scale-words" id="scaleWords"></div>
+                <div class="scale-marks" id="scaleMarks"></div>
+              </div>
+              <div class="pendulum" id="pendulum">
+                <div class="rod" id="rod">
+                  <div class="rod-tip"></div>
+                  <button class="weight" id="weight" type="button" aria-label="Drag tempo weight">
+                    <span class="weight-face"></span>
+                    <span class="weight-ridge"></span>
+                  </button>
+                </div>
+                <div class="pivot"></div>
+              </div>
+              <div class="winder" aria-hidden="true"></div>
+              <div class="nameplate">WITTNER STYLE · No. 351</div>
+            </div>
+            <div class="feet">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="jewels" id="jewels" aria-label="Beat lamps"></div>
+        </section>
+
+        <section class="console" aria-label="Metronome controls">
+          <div class="plaque bpm-plaque">
+            <div class="plaque-label">Tempo</div>
+            <div class="bpm-row">
+              <button class="brass-btn step" data-step="-5" type="button">−5</button>
+              <button class="brass-btn step" data-step="-1" type="button">−1</button>
+              <label class="bpm-readout">
+                <input id="bpmInput" type="text" inputmode="numeric" pattern="[0-9]*" value="120" aria-label="Beats per minute" />
+                <span>BPM</span>
+              </label>
+              <button class="brass-btn step" data-step="1" type="button">+1</button>
+              <button class="brass-btn step" data-step="5" type="button">+5</button>
+            </div>
+            <input id="bpmRange" class="tempo-rail" type="range" min="30" max="240" value="120" aria-label="Tempo slider" />
+            <div class="tempo-word" id="tempoWord">Allegro · 120</div>
+          </div>
+
+          <div class="transport">
+            <button class="lever" id="startBtn" type="button" aria-pressed="false">
+              <span class="lever-cap"></span>
+              <span class="lever-label" id="startLabel">Start</span>
+            </button>
+            <button class="tap-btn" id="tapBtn" type="button">Tap Tempo</button>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Play mode">
+            <button class="mode-btn" id="modeMetronome" type="button" aria-pressed="true">Metronome</button>
+            <button class="mode-btn" id="modeDrums" type="button" aria-pressed="false">Drum Beats</button>
+          </div>
+
+          <div class="plaque drums-plaque" id="drumsPlaque" hidden>
+            <div class="plaque-label">Groove</div>
+            <select id="grooveSelect" aria-label="Drum groove"></select>
+            <div class="groove-sub" id="grooveSub">4/4 · kick 1 &amp; 3, snare 2 &amp; 4</div>
+            <div class="drum-actions">
+              <button class="brass-btn sheriff-btn" id="sheriffBtn" type="button">Reggae One-Drop · 94</button>
+              <button class="toggle" id="layerClickBtn" type="button" aria-pressed="false">
+                <span class="toggle-knob"></span>
+                Layer Click
+              </button>
+            </div>
+          </div>
+
+          <div class="plaque">
+            <div class="plaque-label">Time</div>
+            <div class="chip-row" id="signatureRow"></div>
+          </div>
+
+          <div class="plaque" id="subdivPlaque">
+            <div class="plaque-label">Subdivision</div>
+            <div class="chip-row" id="subdivRow"></div>
+          </div>
+
+          <div class="plaque split" id="voicePlaque">
+            <div id="voiceBlock">
+              <div class="plaque-label">Voice</div>
+              <div class="chip-row wrap" id="voiceRow"></div>
+            </div>
+            <label class="volume-block">
+              <span class="plaque-label">Volume</span>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" />
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <button class="toggle" id="accentBtn" type="button" aria-pressed="true">
+              <span class="toggle-knob"></span>
+              Bell on 1
+            </button>
+            <button class="toggle" id="flashBtn" type="button" aria-pressed="true">
+              <span class="toggle-knob"></span>
+              Visual Flash
+            </button>
+          </div>
+
+          <div class="plaque presets">
+            <div class="plaque-label">Song tempos</div>
+            <div class="preset-save">
+              <input id="presetName" type="text" maxlength="32" placeholder="Song name" />
+              <button class="brass-btn" id="savePreset" type="button">Save</button>
+            </div>
+            <div class="preset-load">
+              <select id="presetSelect" aria-label="Saved song tempos"></select>
+              <button class="brass-btn" id="loadPreset" type="button">Load</button>
+              <button class="brass-btn" id="deletePreset" type="button">Delete</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

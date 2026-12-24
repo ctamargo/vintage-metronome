@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a4e28"/>
+      <stop offset="0.45" stop-color="#5a2e16"/>
+      <stop offset="1" stop-color="#2c140a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d48a"/>
+      <stop offset="0.5" stop-color="#c49a3c"/>
+      <stop offset="1" stop-color="#7a5a18"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6edd8"/>
+      <stop offset="1" stop-color="#d8c7a2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#1a0e08"/>
+  <polygon points="256,48 430,430 82,430" fill="url(#wood)" stroke="#c49a3c" stroke-width="10"/>
+  <polygon points="256,92 392,408 120,408" fill="url(#ivory)"/>
+  <rect x="248" y="110" width="16" height="250" rx="6" fill="url(#brass)"/>
+  <polygon points="214,250 298,250 286,292 226,292" fill="url(#brass)" stroke="#6a4a12" stroke-width="4"/>
+  <circle cx="256" cy="368" r="16" fill="url(#brass)"/>
+  <rect x="118" y="430" width="276" height="28" rx="8" fill="#3a1d10"/>
+  <circle cx="176" cy="444" r="8" fill="#e8b04a"/>
+  <circle cx="256" cy="444" r="8" fill="#c4452d"/>
+  <circle cx="336" cy="444" r="8" fill="#e8b04a"/>
+</svg>
